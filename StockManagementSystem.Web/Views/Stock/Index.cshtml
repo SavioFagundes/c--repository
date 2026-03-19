@@ -1,0 +1,36 @@
+@model StockIndexViewModel
+@{
+    ViewData["Title"] = "Saldo de Estoque";
+}
+
+<div class="table-card">
+    <form method="get" class="filter-bar mb-3">
+        <input name="termo" value="@Model.Termo" class="form-control" placeholder="Buscar produto ou categoria" />
+        <select name="categoriaId" asp-items="Model.Categorias" class="form-select"></select>
+        <select name="localizacaoId" asp-items="Model.Localizacoes" class="form-select"></select>
+        <select name="apenasBaixo" class="form-select">
+            <option value="">Todos</option>
+            <option value="true" selected="@(Model.ApenasBaixo == true)">Abaixo do minimo</option>
+        </select>
+        <button class="btn btn-outline-primary">Filtrar</button>
+    </form>
+    <table>
+        <thead><tr><th>Produto</th><th>Categoria</th><th>Localizacao</th><th>Atual</th><th>Reservado</th><th>Disponivel</th><th>Limites</th><th>Ultima movimentacao</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Produto<br /><small>@item.CodigoInterno</small></td>
+                <td>@item.Categoria</td>
+                <td>@item.Localizacao</td>
+                <td>@item.QuantidadeAtual.ToString("N2")</td>
+                <td>@item.QuantidadeReservada.ToString("N2")</td>
+                <td><span class="@(item.QuantidadeDisponivel <= item.QuantidadeMinima ? "text-danger fw-semibold" : string.Empty)">@item.QuantidadeDisponivel.ToString("N2")</span></td>
+                <td>Min: @item.QuantidadeMinima.ToString("N2")<br />Max: @item.QuantidadeMaxima.ToString("N2")</td>
+                <td>@item.UltimaMovimentacaoEm?.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <partial name="_Pagination" model="Model.Pagination" />
+</div>

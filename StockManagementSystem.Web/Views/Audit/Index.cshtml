@@ -1,0 +1,28 @@
+@model AuditIndexViewModel
+@{
+    ViewData["Title"] = "Auditoria";
+}
+
+<div class="table-card">
+    <form method="get" class="filter-bar mb-3">
+        <input name="termo" value="@Model.Termo" class="form-control" placeholder="Buscar por entidade, resumo ou registro" />
+        <button class="btn btn-outline-primary">Filtrar</button>
+    </form>
+    <table>
+        <thead><tr><th>Data</th><th>Usuario</th><th>Acao</th><th>Entidade</th><th>Registro</th><th>Resumo</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.DataAcao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.Usuario</td>
+                <td>@item.Acao</td>
+                <td>@item.Entidade</td>
+                <td>@item.RegistroId</td>
+                <td>@item.ResumoAlteracao</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <partial name="_Pagination" model="Model.Pagination" />
+</div>

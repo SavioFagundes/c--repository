@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="StockManagementSystem.Domain/StockManagementSystem.Domain.csproj" />
+    <Project Path="StockManagementSystem.Application/StockManagementSystem.Application.csproj" />
+    <Project Path="StockManagementSystem.Infrastructure/StockManagementSystem.Infrastructure.csproj" />
+    <Project Path="StockManagementSystem.Web/StockManagementSystem.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="StockManagementSystem.Tests/StockManagementSystem.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,51 @@
+@model LoginViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Login";
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Stock Manager</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <div class="login-brand">
+            <span class="brand-mark">SM</span>
+            <div>
+                <h1>Stock Manager</h1>
+                <p>Plataforma corporativa de estoque</p>
+            </div>
+        </div>
+
+        <form asp-action="Login" method="post" class="mt-4">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">E-mail</label>
+                <input asp-for="Email" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Senha</label>
+                <input asp-for="Password" class="form-control" type="password" />
+            </div>
+            <div class="form-check mb-4">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label">Manter conectado</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+        </form>
+
+        <div class="credentials-box mt-4">
+            <strong>Credenciais iniciais</strong>
+            <p class="mb-1">admin@empresa.com / Estoque@123</p>
+            <p class="mb-1">operador@empresa.com / Estoque@123</p>
+            <p class="mb-0">gestor@empresa.com / Estoque@123</p>
+        </div>
+    </div>
+</body>
+</html>

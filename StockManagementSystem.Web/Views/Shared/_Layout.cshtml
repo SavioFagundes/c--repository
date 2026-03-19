@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - StockManagementSystem</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="app-shell">
+    <div class="app-grid">
+        <aside class="sidebar">
+            <div class="brand-panel">
+                <span class="brand-mark">SM</span>
+                <div>
+                    <h1>Stock Manager</h1>
+                    <p>Controle corporativo de estoque</p>
+                </div>
+            </div>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <nav class="nav flex-column sidebar-nav">
+                    <a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                    <a class="nav-link" asp-controller="Products" asp-action="Index">Produtos</a>
+                    <a class="nav-link" asp-controller="Stock" asp-action="Index">Saldo de Estoque</a>
+                    <a class="nav-link" asp-controller="Movements" asp-action="Index">Movimentacoes</a>
+                    <a class="nav-link" asp-controller="Inventories" asp-action="Index">Inventarios</a>
+                    <a class="nav-link" asp-controller="Reports" asp-action="Index">Relatorios</a>
+                    <a class="nav-link" asp-controller="Categories" asp-action="Index">Categorias</a>
+                    <a class="nav-link" asp-controller="Suppliers" asp-action="Index">Fornecedores</a>
+                    <a class="nav-link" asp-controller="Units" asp-action="Index">Unidades</a>
+                    <a class="nav-link" asp-controller="Locations" asp-action="Index">Localizacoes</a>
+                    <a class="nav-link" asp-controller="MovementReasons" asp-action="Index">Motivos</a>
+                    <a class="nav-link" asp-controller="AdjustmentTypes" asp-action="Index">Tipos de Ajuste</a>
+                    <a class="nav-link" asp-controller="Parameters" asp-action="Index">Parametros</a>
+                    <a class="nav-link" asp-controller="Audit" asp-action="Index">Auditoria</a>
+                </nav>
+            }
+        </aside>
+
+        <main class="content-wrapper">
+            <header class="topbar">
+                <div>
+                    <h2>@ViewData["Title"]</h2>
+                    <small class="text-secondary">Ambiente administrativo</small>
+                </div>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="text-secondary">@User.Identity!.Name</span>
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Sair</button>
+                        </form>
+                    </div>
+                }
+            </header>
+
+            <div class="page-container">
+                <partial name="_FlashMessages" />
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+.nuget/
+app-run.log
+app-run.err.log
+*.db
+*.user
+*.suo
+*.cache
+TestResults/

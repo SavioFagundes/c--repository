@@ -1,0 +1,52 @@
+@model InventoryDetailsViewModel
+@{
+    ViewData["Title"] = "Detalhes do Inventario";
+}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="table-card">
+            <div class="d-flex justify-content-between mb-3">
+                <div>
+                    <h5>@Model.Inventory.Nome</h5>
+                    <p class="text-secondary mb-0">Responsavel: @Model.Inventory.Responsavel</p>
+                </div>
+                <div>
+                    <span class="status-badge @(Model.Inventory.Status == StatusInventario.Finalizado ? "status-active" : "status-warning")">@Model.Inventory.Status</span>
+                </div>
+            </div>
+            <table>
+                <thead><tr><th>Produto</th><th>Localizacao</th><th>Sistema</th><th>Contado</th><th>Divergencia</th><th>Justificativa</th><th>Ajustado</th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.Inventory.Itens)
+                {
+                    <tr>
+                        <td>@item.Produto</td><td>@item.Localizacao</td><td>@item.QuantidadeSistema.ToString("N2")</td><td>@item.QuantidadeContada.ToString("N2")</td>
+                        <td><span class="@(item.Divergencia != 0 ? "text-danger fw-semibold" : string.Empty)">@item.Divergencia.ToString("N2")</span></td>
+                        <td>@item.MotivoAjuste</td><td>@(item.Ajustado ? "Sim" : "Nao")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            <div class="mt-3 d-flex gap-2">
+                <form asp-action="Finalize" asp-route-id="@Model.Inventory.Id" method="post">@Html.AntiForgeryToken()<button class="btn btn-primary">Finalizar</button></form>
+                <form asp-action="Finalize" asp-route-id="@Model.Inventory.Id" method="post">@Html.AntiForgeryToken()<input type="hidden" name="aprovadoPorGestor" value="true" /><button class="btn btn-outline-primary">Finalizar com aprovacao do gestor</button></form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="form-card">
+            <h5>Registrar contagem</h5>
+            <form asp-action="Count" method="post">
+                @Html.AntiForgeryToken()
+                <input asp-for="CountForm.InventarioId" type="hidden" />
+                <div class="mb-3"><label asp-for="CountForm.ProdutoId" class="form-label">Produto</label><select asp-for="CountForm.ProdutoId" asp-items="Model.CountForm.Lookups.Produtos" class="form-select"></select></div>
+                <div class="mb-3"><label asp-for="CountForm.LocalizacaoEstoqueId" class="form-label">Localizacao</label><select asp-for="CountForm.LocalizacaoEstoqueId" asp-items="Model.CountForm.Lookups.Localizacoes" class="form-select"></select></div>
+                <div class="mb-3"><label asp-for="CountForm.QuantidadeContada" class="form-label"></label><input asp-for="CountForm.QuantidadeContada" class="form-control" /></div>
+                <div class="mb-3"><label asp-for="CountForm.TipoAjusteCadastroId" class="form-label">Tipo de ajuste</label><select asp-for="CountForm.TipoAjusteCadastroId" asp-items="Model.CountForm.Lookups.TiposAjuste" class="form-select"></select></div>
+                <div class="mb-4"><label asp-for="CountForm.MotivoAjuste" class="form-label"></label><textarea asp-for="CountForm.MotivoAjuste" class="form-control"></textarea></div>
+                <button class="btn btn-primary w-100">Registrar contagem</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+@model UnitIndexViewModel
+@{
+    ViewData["Title"] = "Unidades de Medida";
+}
+
+<div class="table-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <form method="get" class="filter-bar flex-grow-1 me-3">
+            <input name="termo" value="@Model.Termo" class="form-control" placeholder="Buscar unidade" />
+            <select name="ativo" class="form-select">
+                <option value="">Todos</option>
+                <option value="true" selected="@(Model.Ativo == true)">Ativos</option>
+                <option value="false" selected="@(Model.Ativo == false)">Inativos</option>
+            </select>
+            <button class="btn btn-outline-primary">Filtrar</button>
+        </form>
+        <a class="btn btn-primary" asp-action="Create">Nova unidade</a>
+    </div>
+    <table>
+        <thead><tr><th>Nome</th><th>Sigla</th><th>Descricao</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Nome</td><td>@item.Sigla</td><td>@item.Descricao</td>
+                <td><span class="status-badge @(item.Ativo ? "status-active" : "status-inactive")">@(item.Ativo ? "Ativo" : "Inativo")</span></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Editar</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <partial name="_Pagination" model="Model.Pagination" />
+</div>

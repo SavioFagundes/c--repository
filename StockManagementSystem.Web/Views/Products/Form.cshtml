@@ -1,0 +1,35 @@
+@model ProductFormViewModel
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Editar Produto" : "Novo Produto";
+}
+
+<div class="form-card">
+    <form asp-action="Save" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="Nome" class="form-label"></label><input asp-for="Nome" class="form-control" /></div>
+            <div class="col-md-3"><label asp-for="CodigoInterno" class="form-label"></label><input asp-for="CodigoInterno" class="form-control" /></div>
+            <div class="col-md-3"><label asp-for="Sku" class="form-label"></label><input asp-for="Sku" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="CodigoBarras" class="form-label"></label><input asp-for="CodigoBarras" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="CategoriaId" class="form-label">Categoria</label><select asp-for="CategoriaId" asp-items="Model.Categorias" class="form-select"></select></div>
+            <div class="col-md-4"><label asp-for="UnidadeMedidaId" class="form-label">Unidade</label><select asp-for="UnidadeMedidaId" asp-items="Model.UnidadesMedida" class="form-select"></select></div>
+            <div class="col-md-4"><label asp-for="FornecedorPrincipalId" class="form-label">Fornecedor principal</label><select asp-for="FornecedorPrincipalId" asp-items="Model.Fornecedores" class="form-select"></select></div>
+            <div class="col-md-2"><label asp-for="QuantidadeMinima" class="form-label"></label><input asp-for="QuantidadeMinima" class="form-control" /></div>
+            <div class="col-md-2"><label asp-for="QuantidadeMaxima" class="form-label"></label><input asp-for="QuantidadeMaxima" class="form-control" /></div>
+            <div class="col-md-2"><label asp-for="EstoqueIdeal" class="form-label"></label><input asp-for="EstoqueIdeal" class="form-control" /></div>
+            <div class="col-md-12"><label asp-for="Descricao" class="form-label"></label><textarea asp-for="Descricao" class="form-control" rows="4"></textarea></div>
+        </div>
+        <div class="row g-3 mt-2">
+            <div class="col-md-3 form-check"><input asp-for="Perecivel" class="form-check-input" /><label asp-for="Perecivel" class="form-check-label">Perecivel</label></div>
+            <div class="col-md-3 form-check"><input asp-for="ControlaValidade" class="form-check-input" /><label asp-for="ControlaValidade" class="form-check-label">Controla validade</label></div>
+            <div class="col-md-3 form-check"><input asp-for="BloqueadoParaMovimentacao" class="form-check-input" /><label asp-for="BloqueadoParaMovimentacao" class="form-check-label">Bloqueado</label></div>
+            <div class="col-md-3 form-check"><input asp-for="Ativo" class="form-check-input" /><label asp-for="Ativo" class="form-check-label">Ativo</label></div>
+        </div>
+        <div class="mt-4">
+            <button class="btn btn-primary">Salvar</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+        </div>
+    </form>
+</div>

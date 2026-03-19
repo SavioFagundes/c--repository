@@ -1,0 +1,36 @@
+@model SupplierIndexViewModel
+@{
+    ViewData["Title"] = "Fornecedores";
+}
+
+<div class="table-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <form method="get" class="filter-bar flex-grow-1 me-3">
+            <input name="termo" value="@Model.Termo" class="form-control" placeholder="Buscar por razao social, fantasia ou CNPJ" />
+            <select name="ativo" class="form-select">
+                <option value="">Todos</option>
+                <option value="true" selected="@(Model.Ativo == true)">Ativos</option>
+                <option value="false" selected="@(Model.Ativo == false)">Inativos</option>
+            </select>
+            <button class="btn btn-outline-primary">Filtrar</button>
+        </form>
+        <a class="btn btn-primary" asp-action="Create">Novo fornecedor</a>
+    </div>
+    <table>
+        <thead><tr><th>Fantasia</th><th>Razao Social</th><th>CNPJ</th><th>Contato</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.NomeFantasia</td><td>@item.RazaoSocial</td><td>@item.Cnpj</td><td>@item.Email<br /><small>@item.Telefone</small></td>
+                <td><span class="status-badge @(item.Ativo ? "status-active" : "status-inactive")">@(item.Ativo ? "Ativo" : "Inativo")</span></td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                    <form asp-action="Toggle" asp-route-id="@item.Id" method="post" class="d-inline">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-dark">Alternar</button></form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <partial name="_Pagination" model="Model.Pagination" />
+</div>

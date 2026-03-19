@@ -1,0 +1,33 @@
+@model InventoryIndexViewModel
+@{
+    ViewData["Title"] = "Inventarios";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <form method="get" class="filter-bar flex-grow-1 me-3">
+        <input name="termo" value="@Model.Termo" class="form-control" placeholder="Buscar inventario" />
+        <button class="btn btn-outline-primary">Filtrar</button>
+    </form>
+    <a class="btn btn-primary" asp-action="Create">Novo inventario</a>
+</div>
+
+<div class="table-card">
+    <table>
+        <thead><tr><th>Nome</th><th>Abertura</th><th>Fechamento</th><th>Status</th><th>Responsavel</th><th>Itens</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Nome</td>
+                <td>@item.DataAbertura.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.DataFechamento?.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td><span class="status-badge @(item.Status == StatusInventario.Finalizado ? "status-active" : "status-warning")">@item.Status</span></td>
+                <td>@item.Responsavel</td>
+                <td>@item.QuantidadeItens</td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@item.Id">Detalhes</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <partial name="_Pagination" model="Model.Pagination" />
+</div>

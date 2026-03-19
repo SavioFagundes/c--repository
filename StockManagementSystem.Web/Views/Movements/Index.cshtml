@@ -1,0 +1,49 @@
+@model MovementIndexViewModel
+@{
+    ViewData["Title"] = "Movimentacoes";
+}
+
+<div class="d-flex gap-2 mb-3">
+    <a class="btn btn-primary" asp-action="Entry">Entrada</a>
+    <a class="btn btn-outline-primary" asp-action="Output">Saida</a>
+    <a class="btn btn-outline-primary" asp-action="Transfer">Transferencia</a>
+    <a class="btn btn-outline-primary" asp-action="Adjustment">Ajuste Manual</a>
+</div>
+
+<div class="table-card">
+    <form method="get" class="filter-bar mb-3">
+        <input type="date" name="dataInicio" value="@Model.DataInicio?.ToString("yyyy-MM-dd")" class="form-control" />
+        <input type="date" name="dataFim" value="@Model.DataFim?.ToString("yyyy-MM-dd")" class="form-control" />
+        <select name="produtoId" asp-items="Model.Produtos" class="form-select"></select>
+        <select name="localizacaoId" asp-items="Model.Localizacoes" class="form-select"></select>
+        <input name="usuario" value="@Model.Usuario" class="form-control" placeholder="Usuario responsavel" />
+        <select name="tipoMovimentacao" class="form-select">
+            <option value="">Todos os tipos</option>
+            @foreach (var tipo in Enum.GetNames<TipoMovimentacaoEstoque>())
+            {
+                <option value="@tipo" selected="@(Model.TipoMovimentacao == tipo)">@tipo</option>
+            }
+        </select>
+        <button class="btn btn-outline-primary">Filtrar</button>
+    </form>
+    <table>
+        <thead><tr><th>Data</th><th>Tipo</th><th>Produto</th><th>Origem</th><th>Destino</th><th>Qtd</th><th>Motivo</th><th>Responsavel</th><th>Status</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.DataMovimentacao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.TipoMovimentacao</td>
+                <td>@item.Produto</td>
+                <td>@item.LocalizacaoOrigem</td>
+                <td>@item.LocalizacaoDestino</td>
+                <td>@item.Quantidade.ToString("N2")</td>
+                <td>@item.Motivo</td>
+                <td>@item.UsuarioResponsavel</td>
+                <td><span class="status-badge @(item.Aprovado ? "status-active" : "status-warning")">@(item.Aprovado ? "Aprovado" : "Pendente")</span></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <partial name="_Pagination" model="Model.Pagination" />
+</div>

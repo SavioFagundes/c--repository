@@ -1,0 +1,27 @@
+@model MovementFormViewModel
+@{
+    ViewData["Title"] = $"Movimentacao - {Model.TipoMovimentacao}";
+}
+
+<div class="form-card">
+    <form asp-action="Save" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="TipoMovimentacao" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="ProdutoId" class="form-label">Produto</label><select asp-for="ProdutoId" asp-items="Model.Lookups.Produtos" class="form-select"></select></div>
+            <div class="col-md-3"><label asp-for="Quantidade" class="form-label"></label><input asp-for="Quantidade" class="form-control" /></div>
+            <div class="col-md-3"><label asp-for="DataValidade" class="form-label">Validade</label><input asp-for="DataValidade" class="form-control" type="date" /></div>
+            <div class="col-md-6"><label asp-for="LocalizacaoOrigemId" class="form-label">Localizacao de origem</label><select asp-for="LocalizacaoOrigemId" asp-items="Model.Lookups.Localizacoes" class="form-select"></select></div>
+            <div class="col-md-6"><label asp-for="LocalizacaoDestinoId" class="form-label">Localizacao de destino</label><select asp-for="LocalizacaoDestinoId" asp-items="Model.Lookups.Localizacoes" class="form-select"></select></div>
+            <div class="col-md-6"><label asp-for="MotivoMovimentacaoId" class="form-label">Motivo cadastrado</label><select asp-for="MotivoMovimentacaoId" asp-items="Model.Lookups.MotivosMovimentacao" class="form-select"></select></div>
+            <div class="col-md-6"><label asp-for="TipoAjusteCadastroId" class="form-label">Tipo de ajuste</label><select asp-for="TipoAjusteCadastroId" asp-items="Model.Lookups.TiposAjuste" class="form-select"></select></div>
+            <div class="col-md-6"><label asp-for="Motivo" class="form-label">Motivo livre</label><input asp-for="Motivo" class="form-control" /></div>
+            <div class="col-md-6"><label asp-for="DocumentoReferencia" class="form-label"></label><input asp-for="DocumentoReferencia" class="form-control" /></div>
+            <div class="col-md-12"><label asp-for="Observacao" class="form-label">Observacao / justificativa</label><textarea asp-for="Observacao" class="form-control" rows="4"></textarea></div>
+        </div>
+        <div class="form-check my-4"><input asp-for="AprovadoPorGestor" class="form-check-input" /><label asp-for="AprovadoPorGestor" class="form-check-label">Aprovado por gestor</label></div>
+        <button class="btn btn-primary">Registrar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    </form>
+</div>

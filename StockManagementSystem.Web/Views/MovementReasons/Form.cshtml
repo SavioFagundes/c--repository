@@ -1,0 +1,21 @@
+@model MovementReasonFormViewModel
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Editar Motivo" : "Novo Motivo";
+}
+
+<div class="form-card">
+    <form asp-action="Save" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="Nome" class="form-label"></label><input asp-for="Nome" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="TipoMovimentacao" class="form-label"></label><select asp-for="TipoMovimentacao" asp-items="Html.GetEnumSelectList<TipoMovimentacaoEstoque>()" class="form-select"></select></div>
+            <div class="col-md-12"><label asp-for="Descricao" class="form-label"></label><textarea asp-for="Descricao" class="form-control"></textarea></div>
+        </div>
+        <div class="form-check my-2"><input asp-for="Critico" class="form-check-input" /><label asp-for="Critico" class="form-check-label">Motivo critico</label></div>
+        <div class="form-check mb-4"><input asp-for="RequerDocumentoReferencia" class="form-check-input" /><label asp-for="RequerDocumentoReferencia" class="form-check-label">Exigir documento</label></div>
+        <button class="btn btn-primary">Salvar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    </form>
+</div>

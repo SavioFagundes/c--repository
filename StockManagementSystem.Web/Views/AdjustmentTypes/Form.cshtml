@@ -1,0 +1,22 @@
+@model AdjustmentTypeFormViewModel
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Editar Tipo de Ajuste" : "Novo Tipo de Ajuste";
+}
+
+<div class="form-card">
+    <form asp-action="Save" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="Nome" class="form-label"></label><input asp-for="Nome" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="Natureza" class="form-label"></label><select asp-for="Natureza" asp-items="Html.GetEnumSelectList<TipoAjusteEstoque>()" class="form-select"></select></div>
+            <div class="col-md-12"><label asp-for="Descricao" class="form-label"></label><textarea asp-for="Descricao" class="form-control"></textarea></div>
+        </div>
+        <div class="form-check my-2"><input asp-for="ExigeJustificativa" class="form-check-input" /><label asp-for="ExigeJustificativa" class="form-check-label">Exigir justificativa</label></div>
+        <div class="form-check"><input asp-for="RequerAprovacaoGestor" class="form-check-input" /><label asp-for="RequerAprovacaoGestor" class="form-check-label">Exigir aprovacao do gestor</label></div>
+        <div class="form-check my-4"><input asp-for="Ativo" class="form-check-input" /><label asp-for="Ativo" class="form-check-label">Ativo</label></div>
+        <button class="btn btn-primary">Salvar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    </form>
+</div>
