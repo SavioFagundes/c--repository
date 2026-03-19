@@ -7,6 +7,8 @@ obj/
 app-run.log
 app-run.err.log
 *.db
+*.db-shm
+*.db-wal
 *.user
 *.suo
 *.cache
